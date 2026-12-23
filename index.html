@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>공룡 퍼즐섬</title>
-<meta name="claude:search" content="Korean dinosaur puzzle game for a young child on a phone: jigsaw, shadow matching, memory cards, pattern finding, sharing food and mazes, plus a number island for adding and subtracting with block dinosaurs and a hundred board. Solving three puzzles hatches an egg and fills a dinosaur book. Bright volcano island illustration, spoken instructions, parent settings.">
+<meta name="claude:search" content="Korean dinosaur puzzle game for a young child on a phone: jigsaw, shadow matching, memory cards, pattern finding, sharing food and mazes, plus a number island for adding and subtracting with block dinosaurs, a make-ten bridge, tens and ones, and a hundred board. Solving three puzzles hatches an egg and fills a dinosaur book. Bright volcano island illustration, spoken instructions, parent settings.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffd34d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -51,7 +51,7 @@ svg{display:block}
 .say{flex:1;background:var(--paper);border-radius:22px;min-height:56px;padding:8px 14px;font-size:20px;line-height:1.2;text-align:left;display:flex;align-items:center;gap:10px}
 .say svg{width:22px;height:22px;flex:none}
 .stage{flex:1;position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8px 14px 18px}
-.pips{display:flex;gap:5px;justify-content:center;padding-bottom:4px;flex:none}
+.pips{pointer-events:none;display:flex;gap:5px;justify-content:center;padding-bottom:4px;flex:none}
 .pips i{width:20px;height:7px;border-radius:9px;background:#12352c2b}.pips i.on{background:var(--ink)}
 .card{background:var(--paper);border-radius:24px}
 .sil *{fill:#24483f!important}
@@ -100,7 +100,7 @@ svg{display:block}
 /* 숫자섬 */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#12352c;border-radius:99px;padding:5px;flex:none;margin-top:auto}
 .tabs button{height:46px;border-radius:99px;color:#fff;font-size:20px}.tabs button.on{background:var(--paper);color:var(--ink)}
-.tabs+.tiles{margin-top:0}.tiles.few{grid-template-columns:1fr}.few .tile{flex-direction:row;gap:12px;font-size:26px;padding:10px 18px}.few .tile svg{flex:0 1 48%;height:100%;margin:0}
+.tabs+.tiles{margin-top:0}.few .tile:last-child{grid-column:span 2;flex-direction:row;gap:12px;font-size:24px;padding:8px 18px}.few .tile:last-child svg{flex:0 1 46%;height:100%;margin:0}
 .eq{font-size:clamp(36px,11vw,52px);line-height:1;display:flex;gap:12px;align-items:center;justify-content:center;flex:none;min-height:56px}
 .eq b{font-weight:400;min-width:1.25em;text-align:center}.eq .un{background:var(--ink);color:#fff;border-radius:14px;padding:4px 8px}
 .eq .ar{width:44px;height:44px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center}.eq .ar svg{width:28px;height:28px}
@@ -113,6 +113,18 @@ svg{display:block}
 .hb i{font-style:normal;height:var(--c);display:grid;place-items:center;background:#fff8e6;font-size:calc(var(--c)*.46)}
 .hb i.sand{background:#e2b566;color:transparent}.hb i.q{background:var(--ink);color:#fff}.hb i.from{background:var(--lava);color:#2b0a03}
 .hb .bone{position:absolute;inset:0;background:#b98a4ae6;display:grid;place-items:center;animation:pop .5s}.hb .bone svg{width:88%;height:88%;filter:grayscale(1) sepia(.35) brightness(1.45)}
+.eq.sm{font-size:clamp(26px,8vw,40px);gap:7px}.eq.sm b{min-width:1.1em}
+.pcs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:center;width:100%;max-width:520px;flex:none}
+.pc{background:var(--paper);border-radius:16px;box-shadow:0 4px 0 #12352c33;display:flex;align-items:center;gap:4px;padding:4px 8px;min-height:46px;font-size:26px;line-height:1;touch-action:none;position:relative}
+.pc.used{visibility:hidden}.bridge{cursor:default}.bridge [data-v]{cursor:pointer}
+.nest{flex:1 1 0!important;min-height:0;width:100%;max-width:560px;background:#ffffff59;border-radius:24px;display:flex;align-items:center;justify-content:center}
+.tw{display:flex;flex-wrap:wrap;justify-content:flex-start;align-content:center}.tw>*{flex:none;display:block;position:relative;border-radius:10px}.pile2 .tw>*{touch-action:none}
+.give{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;width:100%;max-width:420px;flex:none;justify-items:center}
+.src{background:var(--paper);border-radius:20px;box-shadow:0 5px 0 #12352c33;width:100%;height:62px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:24px;line-height:1;touch-action:none;position:relative}
+.give .btn{grid-column:1/3}
+.nums.cmp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;width:100%;height:100%;max-width:560px;max-height:480px}
+.nums.cmp .opt{height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:44px;min-height:0;padding:8px}
+.cmp .blk{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}.cmp .blk:empty{display:none}.cmp .blk svg{width:auto;height:auto}
 .seq .n{font-size:clamp(22px,7vw,34px)}.opt .n{font-size:34px}
 .mat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px;width:min(78vw,300px,42vh)}
 .mat div{aspect-ratio:1;border-radius:14px;background:#12352c12;display:flex;align-items:center;justify-content:center;padding:3px}.mat .q{background:var(--ink);color:#fff;font-size:34px}
@@ -156,14 +168,14 @@ svg{display:block}
  .stage{gap:8px;padding:2px 14px 14px}.stage.side{flex-direction:row;gap:20px}.side .ask{flex:0 1 38%;height:100%}.side .opts{flex:1}
  .stage.eat{display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:1fr auto auto;gap:6px 16px;justify-items:center;align-items:center}.eat .feed{grid-row:1/4;height:100%}.eat .plate{min-height:60px}.eat .food{width:42px;height:42px}.eat .btn{min-height:44px;padding:6px 24px}
  .tabs{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:300px}.tabs button{height:38px;font-size:17px}
- .tiles.few{grid-template-columns:repeat(3,minmax(0,1fr))}.few .tile{flex-direction:column;font-size:18px;gap:2px;padding:6px}.few .tile svg{flex:1;height:auto;width:100%}
- .stage.calc{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:6px 14px;justify-items:center}.calc .field{grid-row:1/3;height:100%}.calc .eq{align-self:end}.calc .nums{align-self:start}
+ .tiles.few{grid-template-columns:repeat(5,minmax(0,1fr))}.few .tile:last-child{grid-column:auto;flex-direction:column;font-size:15px;gap:0;padding:8px 6px 10px}.few .tile:last-child svg{flex:1;height:auto;width:100%;margin-bottom:4px}
+ .stage.calc{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:6px 14px;justify-items:center}.calc .field{grid-row:1/3;height:100%}.calc .eq{align-self:end}.calc{padding-bottom:20px!important}.calc.long{grid-template-rows:auto 1fr}.eq.sm{font-size:28px}.calc .pcs,.calc .give{align-self:center}.src{height:54px}.give{gap:8px}.give .btn{min-height:46px;padding:6px 24px}.calc .nums{align-self:start}
  .stage.matrix{flex-direction:row;gap:24px}.matrix .opts{max-width:260px!important}.mat{width:240px}
  .stage.split{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr auto;gap:8px 14px;justify-items:center;align-items:center}.split .share{grid-row:1/3;height:100%}.split .btn{min-height:44px;padding:6px 24px}
  .over{gap:8px;padding:12px}.over h2{font-size:28px}
 }
 @media(max-height:620px) and (orientation:portrait){.dock button{min-height:68px}.tile{font-size:18px}.stage{gap:10px}.food{width:46px;height:46px}}
-@media(min-width:700px) and (min-height:521px){.tiles,.tiles.few{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{font-size:24px}.few .tile{flex-direction:column}.few .tile svg{flex:1;height:auto;width:100%}}
+@media(min-width:700px) and (min-height:521px){.tiles,.tiles.few{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.bit{display:none}}
 </style>
 </head>
@@ -285,7 +297,7 @@ const homeBack=`<svg class="back" viewBox="0 0 400 800" preserveAspectRatio="xMi
 /* 블록 공룡: 수만큼 칸이 있다. 10칸이 차면 아래에 한 줄로 쌓인다. 한 칸 20, 위 12, 아래 10, 좌우 14 */
 const BC=['#8a63c9','#f0593e','#f2a12e','#e0b400','#1f9a62','#1fa6a0','#3f7fd6','#d94f86','#a8683f','#5f75e0'];
 const blocks=(n,c1=BC[n%10],k=n,c2=c1)=>{const R=Math.ceil(n/10),last=n-(R-1)*10,H=12+R*20,hx=14+last*20;let o='';
- o+=`<path fill="${c1}" d="M16 ${H-18}Q6 ${H-16} 1 ${H-26}Q-1 ${H-4} 16 ${H-2}Z"/>`;const wid=R>1?200:last*20;o+=`<path fill="#12352c" d="M${17} ${H}h7v8h-7zM${14+wid-10} ${H}h7v8h-7z"/>`;
+ o+=`<path fill="${c1}" d="M16 ${H-18}Q6 ${H-16} 1 ${H-26}Q-1 ${H-4} 16 ${H-2}Z"/>`;const wid=R>1?200:last*20;o+=`<path fill="#12352c" d="M${n===1?15:17} ${H}h${n===1?6:7}v8h-${n===1?6:7}zM${14+wid-(n===1?7:10)} ${H}h${n===1?6:7}v8h-${n===1?6:7}z"/>`;
  for(let i=0;i<last;i++)o+=`<path fill="#ffd34d" d="M${17+i*20} 13l7-12 7 12z"/>`;
  o+=`<path fill="${n>k?c2:c1}" d="M${hx-4} 15h8q9 1 9 9t-9 8h-8z"/>`;
  for(let i=0;i<n;i++)o+=`<rect x="${14+i%10*20+.7}" y="${H-20-(i/10|0)*20+.7}" width="18.6" height="18.6" rx="4" fill="${i<k?c1:c2}"/><rect x="${14+i%10*20+4}" y="${H-20-(i/10|0)*20+4}" width="6" height="3" rx="1.5" fill="#ffffff80"/>`;
@@ -295,7 +307,7 @@ const bdino=(n,u,...c)=>{const[w,h]=bsize(n);return `<svg width="${w*u/20}" heig
 const KEYART='<g fill="none" stroke="#b86e00" stroke-width="9"><circle cx="30" cy="50" r="18" fill="#ffd34d"/><path d="M48 50H92M76 50v18M90 50v14" stroke-linecap="round"/></g>';
 
 /* ───────── 2. 저장, 소리, 말하기 ───────── */
-const KEY='dinopuzzle-v1',PUZZLES=['jigsaw','shadow','memory','pattern','feed','maze'],NUMBERS=['join','cut','hundred'],GAMES=[...PUZZLES,...NUMBERS],TOP=8;
+const KEY='dinopuzzle-v1',PUZZLES=['jigsaw','shadow','memory','pattern','feed','maze'],NUMBERS=['join','cut','ten','tens','hundred'],GAMES=[...PUZZLES,...NUMBERS],TOP=8;
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const fresh=()=>({lv:Object.fromEntries(GAMES.map(g=>[g,3])),ver:2,set:{},bad:{},tab:'puzzle',plays:{},stamps:0,book:{},voice:true,sound:true,limit:20,day:today(),sec:0,extra:0});
 let S=fresh();
@@ -330,6 +342,8 @@ const INFO={
  maze:{name:'길 찾기',bg:'#f6cf94',skill:'계획하기: 가 보기 전에 생각하기',talk:'“막힌 길이면 어디로 돌아갈까?”'},
  join:{name:'블록 합체',bg:'#ffab92',skill:'더하기: 두 수를 모아 한 수로',talk:'“10을 먼저 채우면 몇 개가 남아?”'},
  cut:{name:'꼬리 떼기',bg:'#93dccb',skill:'빼기: 덜어 내고 남은 수 알기',talk:'“다시 붙이면 몇이 될까?”'},
+ ten:{name:'10 만들기',bg:'#a9c8f5',skill:'10의 짝: 7과 3처럼 모아서 10',talk:'“몇 칸이 비었어? 어떤 조각이 딱 맞을까?”'},
+ tens:{name:'십과 하나',bg:'#f5b5d0',skill:'자릿값: 10묶음과 낱개로 수 만들기',talk:'“34에는 긴 공룡이 몇 마리 들어 있어?”'},
  hundred:{name:'백 칸 화석판',bg:'#f2d489',skill:'큰 수: 1씩, 10씩 커지는 규칙',talk:'“바로 아래 칸은 왜 10이 클까?”'}};
 const mini=(id,x,y,w)=>`<svg x="${x}" y="${y}" width="${w}" height="${w*.8}" viewBox="0 0 200 160">${DINOS[id].art}</svg>`;
 const ICON={
@@ -341,6 +355,8 @@ const ICON={
  maze:`<path d="M14 14H126V90H14V40M42 90V42H70M98 14V62H70" fill="none" stroke="#1f8a5b" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>${mini('ankylo',42,60,44)}<g transform="translate(104 24) scale(.18)">${eggArt('red')}</g>`};
 ICON.join=`<svg x="2" y="6" width="58" height="46" viewBox="0 0 88 42">${/*3*/blocks(3)}</svg><text x="66" y="42" font-size="26" fill="#12352c" text-anchor="middle">+</text><svg x="74" y="6" width="64" height="46" viewBox="0 0 108 42">${blocks(4)}</svg><svg x="20" y="54" width="104" height="44" viewBox="0 0 168 42">${blocks(7,'#f0593e',3,'#3f7fd6')}</svg>`;
 ICON.cut=`<svg x="42" y="28" width="96" height="50" viewBox="0 0 128 42">${blocks(5)}</svg><path d="M36 16v70" stroke="#12352c" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><svg x="0" y="36" width="32" height="36" viewBox="0 0 48 42">${blocks(1,'#f0593e')}</svg>`;
+ICON.ten=`<path fill="#3f7fd6" d="M20 62h100v26H20z"/><path fill="#1f9a62" d="M4 50h22v40H4zM114 50h22v40h-22z"/>${[0,1,2,3,4,5].map(i=>`<rect x="${27+i*14.6}" y="50" width="13" height="15" rx="3" fill="${i<4?'#a8683f':'#ffffff70'}"/>`).join('')}${mini('trex',2,10,50)}<g transform="translate(112 20) scale(.24)">${eggArt('red')}</g>`;
+ICON.tens=`<svg x="0" y="4" width="140" height="28" viewBox="0 0 228 42">${blocks(10)}</svg><svg x="0" y="36" width="140" height="28" viewBox="0 0 228 42">${blocks(10)}</svg>${[0,1,2].map(i=>`<svg x="${22+i*32}" y="70" width="32" height="28" viewBox="0 0 48 42">${blocks(1)}</svg>`).join('')}`;
 ICON.hundred=[...Array(15).keys()].map(i=>`<rect x="${12+i%5*24}" y="${14+(i/5|0)*26}" width="22" height="24" rx="4" fill="${i===7?'#12352c':[3,11].includes(i)?'#c99548':'#fff8e6'}"/><text x="${23+i%5*24}" y="${31+(i/5|0)*26}" font-size="13" text-anchor="middle" fill="${i===7?'#fff':[3,11].includes(i)?'none':'#12352c'}">${i===7?'?':i%5+1+(i/5|0)*10}</text>`).join('');
 const steps=()=>[0,1,2].map(i=>foot(i<S.stamps?'':'off')).join('');
 function home(){
@@ -632,6 +648,92 @@ cut(st,lv){
  answers(answer,()=>{$('.un').textContent=answer;$('.un').classList.add('pop');speak(`${a} 빼기 ${numJosa(b,'은','는')} ${left}!`)});
 },
 
+/* 10 만들기: 구멍 난 다리를 조각으로 꽉 채운다. 조각은 정답 묶음이 하나뿐이도록 고른다 */
+ten(st,lv){
+ const G=lv<7?10:20,m=[1,1,2,2,2,3,2,3][lv-1],n=[3,4,4,5,5,4,5,5][lv-1],id=newDino();
+ /* 가능한 문제를 모두 늘어놓고 그중 하나를 뽑는다. 조건에 맞을 때까지 되풀이하면 멈출 수 있다 */
+ const[lo,hi]=[[5,9],[1,9],[2,6],[1,5],[0,0],[0,3],[5,11],[2,7]][lv-1],all={};
+ for(let bits=0;bits<512;bits++){const set=[1,2,3,4,5,6,7,8,9].filter(v=>bits>>v-1&1);if(set.length!==n)continue;const sums={};
+  for(let k=1;k<1<<n;k++){const p=set.filter((_,i)=>k>>i&1),t=p.reduce((x,y)=>x+y);(sums[t]??=[]).push(p)}
+  for(let x=lo;x<=hi;x++){const h=sums[G-x];if(h?.length===1&&h[0].length===m)(all[x]??=[]).push([set,h[0]])}}
+ const a=+pick(Object.keys(all)),gap=G-a,[pcs0,sol]=pick(all[a]),pcs=shuffle(pcs0);
+ const put=[],left=()=>gap-put.reduce((x,y)=>x+y,0),rows=G/10;st.classList.add('calc','long');
+ st.innerHTML=`<div class="eq ${m>1?'sm':''}"></div><div class="field"></div><div class="pcs">${pcs.map(v=>`<button class="pc" data-v="${v}" aria-label="${v}칸 조각">${v}${bdino(v,13)}</button>`).join('')}</div>`;
+ const F=$('.field');
+ const draw=cur.layout=()=>{
+  const cells=[...Array(a).fill(0),...put.flatMap(v=>Array(v).fill(v))],k=Math.min((F.clientWidth-4)/288,(F.clientHeight-4)/(rows*84),2);
+  let o='';for(let r=0;r<rows;r++){const y=r*84;
+   o+=`<rect x="34" y="${y+58}" width="220" height="24" fill="#3f7fd6"/><path d="M50 ${y+72}q8-6 16 0t16 0M130 ${y+76}q8-6 16 0t16 0M206 ${y+71}q8-6 16 0t16 0" fill="none" stroke="#c4e4ff" stroke-width="2.5" stroke-linecap="round"/><rect y="${y+44}" width="43" height="38" rx="8" fill="#1f9a62"/><rect x="245" y="${y+44}" width="43" height="38" rx="8" fill="#1f9a62"/><g transform="translate(254 ${y+14}) scale(.25)">${eggArt('red')}</g>`;
+   /* 4단계부터는 빈칸 선을 지워서 수로 생각하게 한다 */
+   for(let i=0;i<10;i++){const v=cells[r*10+i],x=44+i*20;if(v===undefined){if(lv<4)o+=`<rect x="${x+1.5}" y="${y+45.5}" width="17" height="17" rx="4" fill="#ffffff80" stroke="#12352c" stroke-width="1.6" stroke-dasharray="3 3"/>`}else o+=v?`<g data-v="${v}"><rect x="${x}" y="${y+34}" width="20" height="44" fill="transparent"/><rect x="${x+.7}" y="${y+44}" width="18.6" height="19" rx="4" fill="${BC[v]}"/><rect x="${x+4}" y="${y+47}" width="6" height="3" rx="1.5" fill="#ffffff80"/></g>`:`<rect x="${x+.7}" y="${y+44}" width="18.6" height="19" rx="4" fill="#7a4a24"/><path d="M${x+4} ${y+50}h11M${x+6} ${y+57}h9" stroke="#b98a4a" stroke-width="2" stroke-linecap="round"/>`}
+   o+=`<g class="walk"><svg x="-3" y="${y+9}" width="46" height="37" viewBox="0 0 200 160">${DINOS[id].art}</svg></g>`}
+  F.innerHTML=`<svg class="bridge" width="${288*k}" height="${rows*84*k}" viewBox="0 0 288 ${rows*84}" role="img" aria-label="${G}칸 다리, ${left()}칸이 비었음">${o}</svg>`;
+  $('.eq').innerHTML=[...(a?[a]:[]),...put].map(v=>`<b>${v}</b>`).concat(left()?['<b class="un">?</b>']:[]).join('+')+`=<b>${G}</b>`;
+  $$('.bridge [data-v]').forEach(g=>g.onclick=()=>{if(cur.done)return;const v=+g.dataset.v;put.splice(put.indexOf(v),1);$(`.pc[data-v="${v}"]`).classList.remove('used');snd.tap();draw()})};
+ const place=b=>{const v=+b.dataset.v;if(cur.done||put.includes(v))return;b.classList.remove('hint');
+  if(v>left()){wrong(b);tell(`${v}칸은 너무 길어! 더 짧은 조각은?`);return}
+  put.push(v);b.classList.add('used');draw();
+  if(!left()){snd.good();const t=`${[...(a?[a]:[]),...put].map((x,i,l)=>i<l.length-1?`${x} 더하기`:numJosa(x,'은','는')).join(' ')} ${G}!`;tell(t);
+   $$('.walk').forEach(w=>w.animate([{transform:'none'},{transform:'translate(60px,-7px)'},{transform:'translate(110px,0)'},{transform:'translate(160px,-7px)'},{transform:'translate(206px,0)'}],{duration:1500,fill:'forwards'}));solved(id);return}
+  if(pcs.some(x=>!put.includes(x)&&x<=left())){snd.tap();speak(String(G-left()))}
+  else{wrong();tell(`${left()}칸이 비었어! 놓은 조각을 눌러서 빼 봐.`)}};
+ tell(m===1?'다리에 딱 맞는 조각을 찾아 줘!':a?'조각을 모아서 다리를 꽉 채워 줘!':'두 조각으로 10칸 다리를 만들어 줘!','공룡이 건너가야 해!');draw();
+ $$('.pc').forEach(b=>grab(b,()=>F,()=>place(b)));
+ cur.hint=()=>{const no=put.find(v=>!sol.includes(v));if(no)$$(`.bridge [data-v="${no}"]`).forEach(g=>g.animate([{opacity:1},{opacity:.15},{opacity:1}],{duration:700,iterations:3}));else flash($(`.pc[data-v="${sol.find(v=>!put.includes(v))}"]`))};
+},
+
+/* 십과 하나: 10칸 긴 공룡과 1칸 아기 공룡. 아기 열 마리가 모이면 긴 공룡으로 바뀐다 */
+tens(st,lv){
+ const R=(x,y)=>x+rnd(y-x+1);st.classList.add('calc');
+ let t=0,o=0,busy=false;
+ /* 아기를 더하다가 10이 되면 잠깐 보여 준 뒤 긴 공룡 한 마리로 바꾼다 */
+ const gain=(u,draw,after)=>{u===10?t++:o++;draw(u);if(o<10){snd.tap();return after()}
+  busy=true;snd.good();speak('아기 열 마리가 모여서, 긴 공룡으로 변신!');$$('.nest [data-u="1"]').forEach(e=>e.animate([{transform:'none'},{transform:'translateY(-10px)'},{transform:'none'}],{duration:350,iterations:3}));
+  later(()=>{o=0;t++;busy=false;snd.roar();draw(10);after(true)},1100)};
+ if(lv<4){
+  const N=lv===1?R(11,15):lv===2?R(16,19):R(2,5)*10+R(1,9);
+  st.innerHTML=`<div class="eq"><b class="un">${N}</b></div><div class="field"><div class="nest"></div></div><div class="give"><button class="src" data-u="10" aria-label="긴 공룡 10칸">10${bdino(10,11)}</button><button class="src" data-u="1" aria-label="아기 공룡 1칸">1${bdino(1,18)}</button><button class="btn lava" id="done">다 만들었어!</button></div>`;
+  const nest=$('.nest'),val=()=>t*10+o;
+  const draw=cur.layout=u=>{if(cur.done)return;const{c,k}=plan([[Math.max(t,N/10|0),10]],nest.clientWidth-20,nest.clientHeight-16);nest.innerHTML=tower(t,o,c,k,true);if(u)[...nest.querySelectorAll(`[data-u="${u}"]`)].at(-1)?.classList.add('pop');
+   nest.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{if(busy||cur.done)return;b.dataset.u==='10'?t--:o--;snd.tap();draw();speak(String(val()))})};
+  tell(`공룡으로 ${numJosa(N,'을','를')} 만들어 봐!`,'긴 공룡은 10칸, 아기 공룡은 1칸이야.');draw();
+  $$('.src').forEach(b=>grab(b,()=>nest,()=>{const u=+b.dataset.u;b.classList.remove('hint');if(busy||cur.done)return;if(val()+u>79)return snd.no();gain(u,draw,big=>big||speak(String(val())))}));
+  cur.hint=()=>{const T=N/10|0,O=N%10;if(t>T)flash($('.nest [data-u="10"]'));else if(t<T)flash($('.src[data-u="10"]'));else if(o>O)flash($('.nest [data-u="1"]'));else flash(o<O?$('.src[data-u="1"]'):$('#done'))};
+  $('#done').onclick=e=>{if(busy||cur.done)return;if(val()===N){snd.good();tell(`긴 공룡 ${CNT[t]} 마리, 아기 ${CNT[o]} 마리. ${N}!`);solved()}else{wrong(e.currentTarget);tell(val()?`지금은 ${val()}! ${N}보다 ${val()<N?'작아':'커'}.`:'아직 아무도 없어! 공룡을 눌러 봐.')}};
+ }else if(lv===4){
+  /* 읽기: 자리를 뒤집은 수(53과 35)를 보기에 꼭 넣는다 */
+  let a,b;do{a=R(2,7);b=R(2,9)}while(a===b);const N=a*10+b,flip=rnd(2);
+  st.innerHTML=`<div class="eq"><b class="un">?</b></div><div class="field"><div class="nest"></div></div>${numOpts(N,false,[b*10+a])}`;
+  const nest=$('.nest');(cur.layout=()=>{const{c,k}=plan([[a,b]],nest.clientWidth-20,nest.clientHeight-16);nest.innerHTML=tower(a,b,c,k,false,flip)})();
+  tell('공룡은 모두 몇 칸일까?','긴 공룡은 10칸, 아기 공룡은 1칸이야.');
+  cur.hint=()=>flash($(`.nums [data-n="${N}"]`));
+  answers(N,()=>{$('.un').textContent=N;$('.un').classList.add('pop');speak(`긴 공룡 ${CNT[a]} 마리, 아기 ${CNT[b]} 마리. ${N}!`)});
+ }else if(lv===5){
+  /* 비교: 39와 41처럼 낱개가 커서 헷갈리는 수를 섞는다 */
+  let a,b;do{a=R(2,8);b=R(2,8)}while(a===b);const s=new Set([a*10+b,b*10+a,Math.min(a,b)*10+9]);while(s.size<4)s.add(Math.max(a,b)*10+rnd(10));
+  const list=shuffle([...s]),big=rnd(2)===1,N=big?Math.max(...list):Math.min(...list);
+  st.innerHTML=`<div class="eq sm">가장 ${big?'큰':'작은'} 수는?</div><div class="field"><div class="nums cmp">${list.map(x=>`<button class="opt" data-n="${x}">${x}<span class="blk"></span></button>`).join('')}</div></div>`;
+  let shown=false;const show=cur.layout=()=>{if(!shown)return;$$('.blk').forEach(e=>e.textContent=' ');$$('.blk').forEach(e=>{const x=+e.parentNode.dataset.n,{c,k}=plan([[9,9]],e.clientWidth,e.clientHeight);e._=tower(x/10|0,x%10,c,k)});$$('.blk').forEach(e=>e.innerHTML=e._)},reveal=()=>{shown=true;show()};
+  tell(`가장 ${big?'큰':'작은'} 수를 찾아봐!`);
+  cur.hint=()=>{reveal();flash($(`.cmp [data-n="${N}"]`))};
+  $$('.cmp .opt').forEach(b=>b.onclick=()=>{if(cur.done)return;const x=+b.dataset.n;if(x!==N){wrong(b);reveal();tell(`${x}보다 더 ${big?'큰':'작은'} 수가 있어!`,'긴 공룡부터 세어 봐.');return}snd.good();$$('.hint').forEach(e=>e.classList.remove('hint'));reveal();b.classList.add('pop');speak(`${N}!`);solved()});
+ }else{
+  /* 더하기: 아래 공룡을 위로 옮긴다. 낱개가 10이 되면 묶음이 하나 늘어난다 */
+  let a,b;for(;;){const x=R(1,9),y=R(1,9);if(lv===6){a=R(1,3)*10+x;b=y}else{a=R(lv===7?1:3,lv===7?3:7)*10+x;b=R(1,lv===7?2:4)*10+y}if(x+y>=10&&b>1&&(lv<8||(a+b>70&&a+b<=100)))break}
+  const sum=a+b;let pt=b/10|0,po=b%10;t=a/10|0;o=a%10;
+  st.innerHTML=`<div class="eq"><b>${a}</b>+<b>${b}</b>=<b class="un">?</b></div><div class="field"></div>${numOpts(sum,true)}`;
+  const F=$('.field'),size=[[sum/10|0,10],[b/10|0,b%10]];
+  const draw=cur.layout=u=>{if(cur.done)return;const{c,k}=plan(size,F.clientWidth-20,F.clientHeight-30);
+   F.innerHTML=`<div class="nest">${tower(t,o,c,k)}</div>${pt+po?`<div class="pile2">${tower(pt,po,c,k,true)}</div>`:''}`;
+   if(u)$$(`.nest [data-u="${u}"]`).at(-1)?.classList.add('pop');
+   $$('.pile2 [data-u]').forEach(e=>grab(e,()=>$('.nest'),()=>{if(busy||cur.done)return;const u=+e.dataset.u;u===10?pt--:po--;gain(u,draw,end)}))};
+  const end=()=>{if(pt+po)return;$('.nums').classList.remove('wait');tell(`${a} 더하기 ${numJosa(b,'은','는')}?`)};
+  tell(`${numJosa(b,'을','를')} 위로 옮겨서 합쳐 봐!`,'아기 열 마리가 모이면 긴 공룡이 돼!');draw();
+  cur.hint=()=>pt+po?flash($('.pile2 [data-u]')):flash($(`.nums [data-n="${sum}"]`));
+  answers(sum,()=>{$('.un').textContent=sum;$('.un').classList.add('pop');speak(`${a} 더하기 ${numJosa(b,'은','는')} ${sum}!${sum===100?' 긴 공룡 열 마리는 100이야!':''}`)});
+ }
+},
+
 hundred(st,lv){
  const rows=[3,3,5,10,10,10,10,12][lv-1],N=rows*10,walk=lv>5,total=walk?2:[1,2,3,4,5][lv-1],id=newDino();let k=0,q,start,moves=[];cur.slack=total>2?1:0;
  st.classList.add('calc');st.innerHTML=`<div class="eq"></div><div class="field"><div class="hb">${[...Array(N).keys()].map(i=>`<i>${i+1}</i>`).join('')}</div></div><div class="opts nums"></div>`;
@@ -656,8 +758,21 @@ hundred(st,lv){
  cur.hint=()=>flash($(`.nums [data-n="${q}"]`));ask();
 }};
 
+const CNT=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열'];
+/* 누르거나, 끌어서 목표 위에 놓으면 실행한다. 키보드로도 된다 */
+function grab(el,target,go){
+ el.onclick=e=>{if(!e.detail)go()};
+ el.onpointerdown=e=>{if(!e.isPrimary||cur?.done)return;e.preventDefault();el.setPointerCapture(e.pointerId);const x=e.clientX,y=e.clientY;let far=0;
+  el.onpointermove=e=>{far=Math.max(far,Math.hypot(e.clientX-x,e.clientY-y));if(far>8){el.style.zIndex=9;el.style.transform=`translate(${e.clientX-x}px,${e.clientY-y}px)`}};
+  const end=()=>{el.onpointermove=el.onpointerup=el.onpointercancel=null;el.style.transform=el.style.zIndex=''};
+  el.onpointercancel=end;
+  el.onpointerup=e=>{end();const r=target().getBoundingClientRect();if(far<12||(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom))go()}}}
+/* [긴 공룡 수, 아기 수] 묶음들이 W×H 안에 가장 크게 들어가는 줄 수와 배율 */
+function plan(groups,W,H){let b={c:1,k:.1};for(const c of[1,2]){const per=Math.floor(c*228/48),rows=groups.reduce((s,[t,o])=>s+Math.ceil(t/c)+Math.ceil(o/per),0),k=Math.min(W/(c*228),H/(rows*42),1.6);if(k>b.k)b={c,k}}return b}
+function tower(t,o,c,k,tap,flip){const tag=tap?'button':'span',it=(n,u)=>`<${tag} data-u="${u}" ${tap?`aria-label="${u}칸 공룡"`:''}>${bdino(u,k*20)}</${tag}>`.repeat(n),A=it(t,10),B=o?`<span style="width:100%;display:flex;flex-wrap:wrap">${it(o,1)}</span>`:'';return `<div class="tw" style="width:${c*228*k+1}px">${flip?B+A:A+B}</div>`}
+
 /* 숫자 보기 네 개. 1이나 10만큼 다른 수를 섞어 대충 고르지 못하게 한다 */
-function numOpts(n,wait){const c=shuffle([n+1,n-1,n+(n>10?10:2),n-(n>10?10:2)].filter(x=>x>0)),o=new Set([n,...c]);for(let i=3;o.size<4;i++)o.add(n+i);return `<div class="opts nums ${wait?'wait':''}">${shuffle([...o].slice(0,4)).map(x=>`<button class="opt" data-n="${x}">${x}</button>`).join('')}</div>`}
+function numOpts(n,wait,first=[]){const c=[...first,...shuffle([n+1,n-1,n+(n>10?10:2),n-(n>10?10:2)].filter(x=>x>0))],o=new Set([n,...c]);for(let i=3;o.size<4;i++)o.add(n+i);return `<div class="opts nums ${wait?'wait':''}">${shuffle([...o].slice(0,4)).map(x=>`<button class="opt" data-n="${x}">${x}</button>`).join('')}</div>`}
 /* 틀리면 ‘땡’ 대신 더 큰지 작은지 알려 준다 */
 function answers(n,ok,more){let hit=false;$$('.nums .opt').forEach(b=>b.onclick=()=>{if(cur.done||hit)return;const x=+b.dataset.n;
  if(x!==n){wrong(b);const d=Math.abs(n-x);tell(`${x}보다 ${d===1?'하나':d===10?'10만큼':'조금'} 더 ${x<n?'커':'작아'}!`);return}

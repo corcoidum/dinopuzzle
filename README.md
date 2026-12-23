@@ -1,6 +1,6 @@
 # 공룡 퍼즐섬
 
-아이와 함께 만드는 모바일 공룡 퍼즐 게임. 퍼즐섬 6종과 숫자섬 3종(블록 합체, 꼬리 떼기, 백 칸 화석판), 각 8단계, 공룡 8마리(익룡 1마리 포함).
+아이와 함께 만드는 모바일 공룡 퍼즐 게임. 퍼즐섬 6종과 숫자섬 5종(블록 합체, 꼬리 떼기, 10 만들기, 십과 하나, 백 칸 화석판), 각 8단계, 공룡 8마리(익룡 1마리 포함).
 1차 계획은 [docs/PLAN.md](docs/PLAN.md), 난이도와 숫자섬 제안은 [docs/PROPOSAL-v2.md](docs/PROPOSAL-v2.md)에 있다.
 
 ## 내 컴퓨터에서 실행 (Mac)
@@ -28,6 +28,6 @@ python3 -m http.server 8000                              # Mac 안에서만 도�
 |---|---|
 | `index.html` | 게임 전체(그림, 퍼즐, 소리) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | 홈 화면 설치와 오프라인 실행 |
-| `tests/play.js` | 화면 크기 4종에서 아홉 놀이 288판을 자동으로 풀어 보는 점검 |
+| `tests/play.js` | 화면 크기 4종에서 열한 놀이 352판을 자동으로 풀어 보는 점검 |
 
 점검 실행: `npm i --no-save playwright && npx playwright install chromium && node tests/play.js`

@@ -1,13 +1,13 @@
-// 자동 점검: 아홉 놀이 × 여덟 단계를 실제 터치 좌표로 풀어 보고, 화면 밖으로 나간 버튼이 없는지 본다.
-// 실행: node tests/play.js [스크린샷 폴더]
+// 자동 점검: 열한 놀이 × 여덟 단계를 실제 터치 좌표로 풀어 보고, 화면 밖으로 나간 버튼이 없는지 본다.
+// 실행: node tests/play.js [스크린샷 폴더]   (일부만: ONLY=ten,tens node tests/play.js)
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..'), out = process.argv[2];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const SIZES = [[360, 640], [390, 844], [844, 390], [820, 1180]];
-const GAMES = ['jigsaw', 'shadow', 'memory', 'pattern', 'feed', 'maze', 'join', 'cut', 'hundred'];
-// 시간을 줄이려고 놀이를 다섯 묶음으로 나눠 화면 크기마다 동시에 돌린다
-const JOBS = SIZES.flatMap((z) => [0, 1, 2, 3, 4].map((k) => [z, GAMES.filter((_, i) => i % 5 === k), k === 0]));
+const GAMES = ['jigsaw', 'shadow', 'memory', 'pattern', 'feed', 'maze', 'join', 'cut', 'ten', 'tens', 'hundred'].filter((g) => !process.env.ONLY || process.env.ONLY.split(',').includes(g));
+// 시간을 줄이려고 놀이를 여섯 묶음으로 나눠 화면 크기마다 동시에 돌린다
+const JOBS = SIZES.flatMap((z) => [0, 1, 2, 3, 4, 5].map((k) => [z, GAMES.filter((_, i) => i % 6 === k), k === 0]));
 
 (async () => {
   const server = http.createServer((q, r) => {
@@ -21,6 +21,7 @@ const JOBS = SIZES.flatMap((z) => [0, 1, 2, 3, 4].map((k) => [z, GAMES.filter((_
   const bad = []; let solvedCount = 0;
   await Promise.all(JOBS.map(async ([[width, height], games, extra]) => { // 화면 크기별로 동시에 돌린다
     const ctx = await b.newContext({ viewport: { width, height }, hasTouch: true, ignoreHTTPSErrors: true });
+    ctx.setDefaultTimeout(8000); // 한 곳에서 막혀도 전체가 멈추지 않게 한다
     const p = await ctx.newPage();
     p.on('pageerror', (e) => bad.push(`${width}: ${e.message}`));
     const shot = async (n) => out && p.screenshot({ path: `${out}/${width}-${n}.png` });
@@ -54,6 +55,37 @@ const JOBS = SIZES.flatMap((z) => [0, 1, 2, 3, 4].map((k) => [z, GAMES.filter((_
         // 화면에 보이는 식을 직접 계산해서 고른다
         const ans = await p.$eval('.eq', (e) => { const [x, op, y, , z] = e.textContent.match(/\d+|[+−=?]/g); const v = op === '+' ? (y === '?' ? z - x : +x + +y) : x === '?' ? +y + +z : x - y; return v; });
         await p.locator(`.nums [data-n="${ans}"]`).click();
+      } else if (g === 'ten') {
+        // 화면의 식과 조각 숫자만 보고 맞는 묶음을 찾아 하나는 끌고 나머지는 누른다
+        const pick = await p.evaluate(() => { const m = document.querySelector('.eq').textContent.match(/\d+/g).map(Number), gap = m.at(-1) - (m.length > 1 ? m[0] : 0), v = [...document.querySelectorAll('.pc')].map((e) => +e.dataset.v); for (let k = 1; k < 1 << v.length; k++) { const s = v.filter((_, i) => (k >> i) & 1); if (s.reduce((a, b) => a + b) === gap) return s; } });
+        for (const [i, v] of pick.entries()) {
+          const c = p.locator(`.pc[data-v="${v}"]`); if (i) { await c.click(); continue; }
+          const a = await c.boundingBox(), f = await p.locator('.field').boundingBox();
+          await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down(); await p.mouse.move(f.x + f.width / 2, f.y + f.height / 2, { steps: 4 }); await p.mouse.up();
+        }
+        await p.waitForTimeout(600); await inside(g + lv + '-ans'); await shot(g + lv + '-ans');
+      } else if (g === 'tens') {
+        const at = () => p.evaluate(() => [...document.querySelectorAll('.nest [data-u]')].reduce((s, e) => s + +e.dataset.u, 0));
+        if (lv < 4) { // 아기만 눌러 10을 넘기면 변신하는지도 함께 본다
+          const N = +(await p.textContent('.eq'));
+          for (let v; (v = await at()) < N; ) { await p.locator(`.src[data-u="${v === 0 || N - v < 10 ? 1 : 10}"]`).click(); await p.waitForTimeout(v % 10 === 9 && N - v < 10 ? 1200 : 20); }
+          if (lv === 1) { // 아기로만 다시 만들어 본다
+            while (await at()) await p.locator('.nest [data-u]').first().click();
+            for (let v; (v = await at()) < N; ) { await p.locator('.src[data-u="1"]').click(); await p.waitForTimeout(v === 9 ? 1200 : 20); }
+            if ((await p.locator('.nest [data-u="10"]').count()) !== 1) bad.push(`${width} 아기 10마리가 변신하지 않음`);
+          }
+          await p.waitForTimeout(520); await inside(g + lv + '-ans'); await shot(g + lv + '-ans'); await p.click('#done');
+        } else if (lv === 5) {
+          const big = (await p.textContent('.eq')).includes('큰'), v = (await p.$$eval('.cmp .opt', (l) => l.map((e) => +e.dataset.n))).sort((a, b) => a - b);
+          await p.locator(`.cmp [data-n="${v[1]}"]`).click(); await p.waitForTimeout(350); await inside(g + lv + '-ans'); await shot(g + lv + '-ans');
+          await p.locator(`.cmp [data-n="${big ? v[3] : v[0]}"]`).click();
+        } else {
+          for (let n = 0; lv > 5 && n < 40 && (await p.$('.pile2 [data-u]')); n++) { const had = await at(); await p.locator('.pile2 [data-u]').last().click(); await p.waitForTimeout(had % 10 === 9 ? 1200 : 20); }
+          await p.waitForTimeout(520); await inside(g + lv + '-ans'); await shot(g + lv + '-ans');
+          const eq = await p.textContent('.eq'), v = await at();
+          if (lv > 5 && eq.match(/\d+/g).reduce((a, b) => +a + +b) !== v) bad.push(`${width} 십과 하나 ${eq}: 옮긴 뒤 ${v}칸`);
+          await p.locator(`.nums [data-n="${v}"]`).click();
+        }
       } else if (g === 'hundred') {
         for (let n = 0; n < 5 && !(await p.$('.bone')); n++) {
           await p.waitForFunction(() => document.querySelector('.bone') || (document.querySelector('.hb .q, .hb .sand') && !document.querySelector('.nums .pop')));
