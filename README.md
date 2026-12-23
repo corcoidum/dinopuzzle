@@ -1,7 +1,7 @@
 # 공룡 퍼즐섬
 
-아이와 함께 만드는 모바일 공룡 퍼즐 게임. 퍼즐 6종 × 5단계, 공룡 8마리(익룡 1마리 포함).
-계획과 근거는 [docs/PLAN.md](docs/PLAN.md)에 있다.
+아이와 함께 만드는 모바일 공룡 퍼즐 게임. 퍼즐섬 6종과 숫자섬 3종(블록 합체, 꼬리 떼기, 백 칸 화석판), 각 8단계, 공룡 8마리(익룡 1마리 포함).
+1차 계획은 [docs/PLAN.md](docs/PLAN.md), 난이도와 숫자섬 제안은 [docs/PROPOSAL-v2.md](docs/PROPOSAL-v2.md)에 있다.
 
 ## 내 컴퓨터에서 실행 (Mac)
 
@@ -11,7 +11,7 @@ cd dinopuzzle
 python3 -m http.server 8000                              # Mac 안에서만 도는 임시 서버
 ```
 
-브라우저에서 `http://localhost:8000`을 연다. 여섯 개의 퍼즐 버튼이 보이면 성공이다. 끝낼 때는 `Ctrl+C`.
+브라우저에서 `http://localhost:8000`을 연다. 퍼즐 버튼 여섯 개와 "숫자섬" 탭이 보이면 성공이다. 끝낼 때는 `Ctrl+C`.
 
 ## 휴대폰에 설치 (GitHub Pages)
 
@@ -28,6 +28,6 @@ python3 -m http.server 8000                              # Mac 안에서만 도�
 |---|---|
 | `index.html` | 게임 전체(그림, 퍼즐, 소리) |
 | `sw.js`, `manifest.webmanifest`, `icon-*.png` | 홈 화면 설치와 오프라인 실행 |
-| `tests/play.js` | 화면 크기 4종에서 퍼즐 120판을 자동으로 풀어 보는 점검 |
+| `tests/play.js` | 화면 크기 4종에서 아홉 놀이 288판을 자동으로 풀어 보는 점검 |
 
 점검 실행: `npm i --no-save playwright && npx playwright install chromium && node tests/play.js`
